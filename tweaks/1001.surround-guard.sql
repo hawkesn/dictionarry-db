@@ -4,6 +4,7 @@
 -- them -900: more than the widest audio-CF spread in the Efficient profiles (FLAC 800 over none), less than
 -- the 1000 gap between tiers, so a stereo release only loses to a surround release of the same tier and is
 -- still accepted when nothing else exists (the profile minimum is -1000, tweak 1004, and no other negative CF applies).
+-- v3: the score below is replaced by tweak 1006 (-3100000) and the profile minimum by 1004; the arithmetic is in 1006.
 -- Idempotent: removes the CF and its own regexes first, then recreates them.
 
 DELETE FROM quality_profile_custom_formats WHERE custom_format_name = 'Stereo or Mono Audio (local)';

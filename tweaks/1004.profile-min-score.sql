@@ -1,5 +1,6 @@
--- Operator decision 2026-12-06 (rulings.md, after the Task 8 wave estimate, item 2, updated): unrated release groups are
--- allowed as a fallback. Upstream ops/82 sets the minimum custom format score to 200000 on both Efficient profiles;
--- -1000 lets an unrated group's release through (it scores near 0) and still rejects anything with a net negative stack
--- below -1000. Rated encodes still win by 100000+; banned groups stay at -999999.
-UPDATE quality_profiles SET minimum_custom_format_score = -1000 WHERE name IN ('1080p Efficient', '2160p Efficient');
+-- Operator decisions 2026-12-06 (rulings.md): unrated release groups are allowed as a fallback (item 2), and stereo-only
+-- titles must still be grabbable under the surround guard v3. Upstream ops/82 sets 200000 on both Efficient profiles.
+-- -3110000 sits just below the stereo penalty (-3100000, tweak 1006): a stereo-only release with a stack of 0 passes,
+-- a surround release is always well above it, and every hard block (-10000000, tweak 1005, plus the largest positive
+-- stack of about 2.98M) stays below it. Banned groups and other blocks still fail.
+UPDATE quality_profiles SET minimum_custom_format_score = -3110000 WHERE name IN ('1080p Efficient', '2160p Efficient');
